@@ -1,13 +1,13 @@
 ---
 name: verify
-description: Verifies a change to a mod in claude-mods. Runs claude plugin validate on the marketplace and on each changed mod, runs that mod's tests and checks that its version went up in plugin.json. Use it before calling a mod change done and before each commit. Do not use it for changes that touch only the root README or LICENSE.
+description: Verifies a change to a mod in claude-mods. Runs claude plugin validate on the marketplace and on each changed mod, runs that mod's tests and checks that its version went up in plugin.json. Use it once before each commit, after the last change, or, with no commit, before calling the work done. Do not use it for changes that touch only the root README or LICENSE.
 ---
 
 # Verifying a claude-mods change
 
 ## When to use
 
-- **Use** after changing anything inside a mod's folder (its `plugin.json`, hooks, tests, README) or `.claude-plugin/marketplace.json`, before calling the work done and before each commit.
+- **Use** after changing anything inside a mod's folder (its `plugin.json`, hooks, tests, README) or `.claude-plugin/marketplace.json`: once before each commit, after the last change, or, with no commit, before calling the work done.
 - **Do not use** for changes to the root `README.md` or `LICENSE` only: nothing here depends on them.
 
 `claude` is not on the PATH in the app's sessions, so the script uses the newest Claude Code the desktop app installed, under `~/Library/Application Support/Claude/claude-code/<version>/<hash>/`.
